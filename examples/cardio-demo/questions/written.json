@@ -1,0 +1,284 @@
+{
+ "generated_by": "claude (example)",
+ "questions": [
+  {
+   "id": "ecg-1",
+   "topic": "T3",
+   "objective": "L9",
+   "type": "sba",
+   "stem": "Which part of the ECG represents ventricular repolarisation?",
+   "options": [
+    "P wave",
+    "PR interval",
+    "QRS complex",
+    "T wave",
+    "U wave"
+   ],
+   "answer": 3,
+   "explanation": "The T wave is ventricular repolarisation. The QRS complex, the closest wrong option, is ventricular depolarisation.",
+   "cites": [
+    {
+     "deck": "ECG basics (1.3)",
+     "slide": 2
+    }
+   ],
+   "support": "T wave: ventricular repolarisation",
+   "review": {
+    "by": "independent checker agent",
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "id": "ecg-2",
+   "topic": "T3",
+   "objective": "L9",
+   "type": "vsa",
+   "stem": "What is the upper limit of a normal PR interval, in milliseconds?",
+   "answers": [
+    "200",
+    "200 ms",
+    "200 milliseconds"
+   ],
+   "explanation": "The slide gives a normal PR interval of 120 to 200 ms.",
+   "cites": [
+    {
+     "deck": "ECG basics (1.3)",
+     "slide": 2
+    }
+   ],
+   "support": "PR interval 120 to 200 ms",
+   "review": {
+    "by": "independent checker agent",
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "id": "ecg-3",
+   "topic": "T3",
+   "objective": "L10",
+   "type": "sba",
+   "stem": "A regular rhythm strip shows 4 large squares between consecutive R waves. What is the heart rate?",
+   "options": [
+    "60 per minute",
+    "75 per minute",
+    "100 per minute",
+    "120 per minute",
+    "150 per minute"
+   ],
+   "answer": 1,
+   "explanation": "For a regular rhythm, divide 300 by the number of large squares between R waves: 300 divided by 4 is 75.",
+   "cites": [
+    {
+     "deck": "ECG basics (1.3)",
+     "slide": 3
+    }
+   ],
+   "support": "300 divided by the number of large squares between R waves",
+   "review": {
+    "by": "independent checker agent",
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "id": "ecg-4",
+   "topic": "T3",
+   "objective": "L10",
+   "type": "vsa",
+   "stem": "For an irregular rhythm, you count the QRS complexes in 10 seconds. What do you multiply the count by to get the rate per minute?",
+   "answers": [
+    "6",
+    "six",
+    "by 6",
+    "times 6"
+   ],
+   "explanation": "The slide says to count QRS complexes in 10 seconds and multiply by 6.",
+   "cites": [
+    {
+     "deck": "ECG basics (1.3)",
+     "slide": 3
+    }
+   ],
+   "support": "count QRS complexes in 10 seconds and multiply by 6",
+   "review": {
+    "by": "independent checker agent",
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "id": "ecg-5",
+   "topic": "T3",
+   "objective": "L11",
+   "type": "sba",
+   "stem": "Which ECG finding goes with atrial fibrillation?",
+   "options": [
+    "Regular rhythm with a long PR interval",
+    "Irregularly irregular rhythm with no P waves",
+    "Regular rhythm with tall T waves",
+    "Broad QRS complexes at a regular rate",
+    "A P wave before every QRS complex"
+   ],
+   "answer": 1,
+   "explanation": "Atrial fibrillation gives an irregularly irregular rhythm with no P waves.",
+   "cites": [
+    {
+     "deck": "ECG basics (1.3)",
+     "slide": 4
+    }
+   ],
+   "support": "Irregularly irregular rhythm with no P waves",
+   "review": {
+    "by": "independent checker agent",
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "id": "ecg-6",
+   "topic": "T3",
+   "objective": "L9",
+   "type": "picture",
+   "stem": "Tap the QRS complex of the middle beat on this strip.",
+   "image": "d1-s5-1.png",
+   "hotspot": {
+    "x": 48.1,
+    "y": 2.4,
+    "w": 4.7,
+    "h": 71.4
+   },
+   "explanation": "The QRS complex marks ventricular depolarisation, just before ventricular systole begins.",
+   "cites": [
+    {
+     "deck": "Cardiac cycle (1.1)",
+     "slide": 5
+    }
+   ],
+   "support": "The QRS complex marks ventricular depolarisation",
+   "review": {
+    "by": "independent checker agent",
+    "ok": true,
+    "problems": [],
+    "fixed": "explanation cut to the slide's own wording, as the checker asked"
+   }
+  },
+  {
+   "id": "hf-1",
+   "topic": "T2",
+   "objective": "L8",
+   "type": "sba",
+   "stem": "Which drug relieves fluid overload in heart failure but does not improve survival?",
+   "options": [
+    "ACE inhibitor",
+    "Beta blocker",
+    "Loop diuretic",
+    "Mineralocorticoid receptor antagonist",
+    "Statin"
+   ],
+   "answer": 2,
+   "explanation": "Loop diuretics relieve fluid overload but do not improve survival. The slide lists an ACE inhibitor and a beta blocker for HFrEF, then a mineralocorticoid receptor antagonist.",
+   "cites": [
+    {
+     "deck": "Heart failure (1.2)",
+     "slide": 6
+    }
+   ],
+   "support": "Loop diuretics relieve fluid overload but do not improve survival",
+   "review": {
+    "by": "independent checker agent",
+    "ok": true,
+    "problems": [],
+    "fixed": "explanation replaced with the checker's fix"
+   }
+  },
+  {
+   "id": "hf-2",
+   "topic": "T2",
+   "objective": "L8",
+   "type": "sba",
+   "stem": "Which drug is the usual first choice for HFrEF?",
+   "options": [
+    "Digoxin",
+    "Ivabradine",
+    "Hydralazine",
+    "Amiodarone",
+    "Furosemide alone"
+   ],
+   "answer": 0,
+   "explanation": "This one is deliberately not on the slides: the checker should reject it.",
+   "cites": [
+    {
+     "deck": "Heart failure (1.2)",
+     "slide": 6
+    }
+   ],
+   "support": "Digoxin is first line in HFrEF",
+   "review": {
+    "by": "independent checker agent",
+    "ok": false,
+    "problems": [
+     "stated: the keyed answer (digoxin as first choice for HFrEF) is not on Heart failure (1.2) slide 6. Digoxin is not mentioned anywhere in the slides; the slide gives ACE inhibitor and beta blocker for HFrEF.",
+     "single: no option is defensible from the slides; the slide's first choices (ACE inhibitor, beta blocker) are not among the options.",
+     "explanation: says nothing from the slides (it is a placeholder note), and the support line 'Digoxin is first line in HFrEF' does not appear on the cited slide.",
+     "No one-field fix: the question needs rewriting so its options include the slide's ACE inhibitor or beta blocker."
+    ]
+   }
+  },
+  {
+   "id": "cc-1",
+   "topic": "T1",
+   "objective": "L2",
+   "type": "sba",
+   "stem": "What causes the first heart sound, S1?",
+   "options": [
+    "Closure of the aortic and pulmonary valves",
+    "Closure of the mitral and tricuspid valves",
+    "Rapid ventricular filling",
+    "Atrial contraction into a stiff ventricle",
+    "Opening of the aortic valve"
+   ],
+   "answer": 1,
+   "explanation": "S1 is closure of the mitral and tricuspid valves. Closure of the aortic and pulmonary valves is S2.",
+   "cites": [
+    {
+     "deck": "Cardiac cycle (1.1)",
+     "slide": 3
+    }
+   ],
+   "support": "S1: closure of the mitral and tricuspid valves",
+   "review": {
+    "by": "independent checker agent",
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "id": "cc-2",
+   "topic": "T1",
+   "objective": "L2",
+   "type": "vsa",
+   "stem": "Which heart sound is made by atrial contraction into a stiff ventricle?",
+   "answers": [
+    "S4",
+    "fourth heart sound",
+    "the fourth heart sound",
+    "4th heart sound"
+   ],
+   "explanation": "S4 is atrial contraction into a stiff ventricle. S3 is rapid ventricular filling.",
+   "cites": [
+    {
+     "deck": "Cardiac cycle (1.1)",
+     "slide": 3
+    }
+   ],
+   "support": "S4: atrial contraction into a stiff ventricle",
+   "review": {
+    "by": "independent checker agent",
+    "ok": true,
+    "problems": []
+   }
+  }
+ ]
+}

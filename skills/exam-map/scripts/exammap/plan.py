@@ -97,7 +97,9 @@ def weigh(topics: list[dict], signals: dict) -> list[dict]:
         for d in signals.get("difficulty", []):
             if matches(t, d["match"]):
                 diff = d.get("level", "normal")
-        practice = [p for p in signals.get("practice", []) if matches(t, p.get("topic", p.get("match", "")))]
+        practice = [p for p in signals.get("practice", [])
+                    if ((p.get("topic_id") == t["id"]) if "topic_id" in p
+                        else matches(t, p.get("topic", p.get("match", ""))))]
         out.append({**t, "weight": round(w, 2), "basis": basis, "guess": not evidence, "difficulty": diff,
                     "practice": [{"correct": p["correct"], "total": p["total"], "date": p.get("date", "")} for p in practice]})
     return out

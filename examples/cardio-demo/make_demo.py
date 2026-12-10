@@ -13,6 +13,46 @@ sys.path.insert(0, str(HERE.parents[1] / "tests"))
 from minipdf import write_pdf  # noqa: E402
 
 
+ECG_W, ECG_H = 1200, 420
+BEAT = 400  # pixels per beat
+QRS_X = 205  # QRS centre inside each beat
+
+
+def draw_ecg(path):
+    """A clean, unlabelled three-beat strip on ECG paper, for a picture question."""
+    import math
+    from PIL import Image, ImageDraw
+
+    im = Image.new("RGB", (ECG_W, ECG_H), (255, 247, 245))
+    d = ImageDraw.Draw(im)
+    for x in range(0, ECG_W, 20):
+        d.line([(x, 0), (x, ECG_H)], fill=(245, 205, 205) if x % 100 else (232, 160, 160), width=1)
+    for y in range(0, ECG_H, 20):
+        d.line([(0, y), (ECG_W, y)], fill=(245, 205, 205) if y % 100 else (232, 160, 160), width=1)
+    base = 260
+
+    def y_at(x):
+        t = x % BEAT
+        y = 0.0
+        y += 28 * math.exp(-((t - 110) / 18) ** 2)                    # P wave
+        y -= 22 * math.exp(-((t - QRS_X + 14) / 5) ** 2)             # Q
+        y += 190 * math.exp(-((t - QRS_X) / 6) ** 2)                  # R
+        y -= 45 * math.exp(-((t - QRS_X + 14 * -1) / 6) ** 2)        # S
+        y += 55 * math.exp(-((t - 320) / 26) ** 2)                    # T wave
+        return base - y
+
+    pts = [(x, y_at(x)) for x in range(ECG_W)]
+    d.line(pts, fill=(20, 20, 30), width=4, joint="curve")
+    im.save(path)
+
+
+def ecg_hotspot():
+    """The second beat's QRS complex as a box in percent of the image."""
+    left, right = BEAT + QRS_X - 28, BEAT + QRS_X + 28
+    return {"x": round(100 * left / ECG_W, 1), "y": round(100 * 10 / ECG_H, 1),
+            "w": round(100 * (right - left) / ECG_W, 1), "h": round(100 * 300 / ECG_H, 1)}
+
+
 def build_pptx(path):
     from pptx import Presentation
     from pptx.util import Inches, Pt
@@ -53,6 +93,14 @@ def build_pptx(path):
     for r, row in enumerate(rows):
         for c, val in enumerate(row):
             tbl.cell(r, c).text = val
+    import tempfile
+    strip = Path(tempfile.mkdtemp()) / "ecg-strip.png"
+    draw_ecg(strip)
+    sl = prs.slides.add_slide(prs.slide_layouts[5])
+    sl.shapes.title.text = "The ECG and the cardiac cycle"
+    sl.shapes.add_picture(str(strip), Inches(0.5), Inches(1.5), width=Inches(9))
+    tb = sl.shapes.add_textbox(Inches(0.5), Inches(4.9), Inches(9), Inches(1)).text_frame
+    tb.text = "The QRS complex marks ventricular depolarisation, just before ventricular systole begins."
     prs.save(path)
 
 

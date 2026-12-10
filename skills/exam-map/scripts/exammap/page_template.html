@@ -9,6 +9,7 @@
 <title>Exam map</title>
 <style>
 /*__FONTS__*/
+@media (max-width:899px){#app[data-view="practice"] .start{display:none}}
 :root{
   --font-head:'Piazzolla',Georgia,'Times New Roman',serif;
   --font-ui:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
@@ -17,7 +18,7 @@
   --sheet:#FFFDF8; --sheet-2:#F1F4F8; --sheet-3:#E5ECF4; --line:#858FA0; --hair:rgba(133,143,160,.35); --dot:rgba(10,22,38,.09);
   --ink:#0A1626; --ink-2:#1E2B3C; --ink-3:#56647A; --action:#095EBD; --focus:#095EBD; --field-line:#748093;
   --pill:#0B2A55; --pill-ink:#FFFAF1;
-  --ok:#166B3F; --ok-bg:#DCF5E5;
+  --ok:#166B3F; --ok-bg:#DCF5E5; --right:#1B7F4B; --right-bg:#DCF5E5; --wrong:#D13448; --wrong-bg:#FDE4E7;
   --t1:#9A3A2E; --t1-bg:#F9D9D3; --t2:#6D5300; --t2-bg:#F4E3A6; --t3:#574A36; --t3-bg:#E9E2D6; --t0:#2A5A8E; --t0-bg:#D5E4F5;
   --full:#2F5F22; --full-t:#4E9A3C; --partial:#6D5300; --partial-t:#C79E20; --thin:#9A3A2E; --thin-t:#DB7362; --missing:#8E1F2E; --missing-t:#B0273A;
   --lift:0 1px 2px rgba(11,42,85,.08),0 16px 40px -18px rgba(11,42,85,.35);
@@ -31,7 +32,7 @@
     --sheet:#141A26; --sheet-2:#1C2433; --sheet-3:#253045; --line:#6E7B92; --hair:rgba(110,123,146,.4); --dot:rgba(255,255,255,.07);
     --ink:#FFFFFF; --ink-2:#E2E8F2; --ink-3:#A5B0C2; --action:#9CC8F4; --focus:#9CC8F4; --field-line:#6E7B92;
     --pill:#9CC8F4; --pill-ink:#0A1730;
-    --ok:#5BD08A; --ok-bg:#15301F;
+    --ok:#5BD08A; --ok-bg:#15301F; --right:#5BD08A; --right-bg:#15301F; --wrong:#FF7A8A; --wrong-bg:#3A161C;
     --t1:#F7B3A8; --t1-bg:#3A1B17; --t2:#EFD272; --t2-bg:#33290B; --t3:#DACDB8; --t3-bg:#2B261E; --t0:#B4D0F0; --t0-bg:#182639;
     --full:#B6DEA4; --full-t:#7DBE68; --partial:#EFD272; --partial-t:#D9B437; --thin:#F7B3A8; --thin-t:#E8897A; --missing:#FF9AA6; --missing-t:#FF7A8A;
     --lift:0 1px 2px rgba(0,0,0,.4),0 16px 40px -18px rgba(0,0,0,.7);
@@ -254,6 +255,78 @@ form.log .btn{margin-left:4px}
 .warn li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:2px;border-radius:2px;background:var(--line)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 
+/* ---------- practice: the list, one question at a time, the summary ---------- */
+nav.tabs.five{gap:2px;padding:8px 8px}
+nav.tabs.five a{padding:0 10px}
+.btn[disabled]{opacity:.45;cursor:default}
+.plink{display:inline-flex;align-items:center;min-height:44px;margin:2px 0 -10px;font-size:14px;font-weight:600;color:var(--action)}
+.tpr{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:16px 2px 0}
+.window.mixed{position:relative;padding:20px 20px 0;margin-bottom:22px}
+.window.mixed h2{font-size:24px}
+.window.mixed p{font-family:var(--font-ui);font-size:15px;line-height:1.45;max-width:38ch;margin-top:6px;opacity:.94}
+.window.mixed .btn.cream{display:flex;margin-top:16px}
+.window.mixed .btn.cream:focus-visible{outline-color:var(--cream)}
+.plist{display:grid;gap:8px}
+.prow{display:flex;align-items:center;gap:12px;padding:12px 14px 14px 16px;background:var(--sheet-2);border-radius:16px}
+.prow .nm{flex:1 1 auto;min-width:0}
+.prow .btn{flex:none}
+.prow .nm strong{display:block;font-family:var(--font-head);font-size:17px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}
+.prow .nm .sub{display:block;font-size:13.5px;line-height:26px;color:var(--ink-2);margin-top:5px}
+.prow .nm .sub .chip{margin-right:10px;vertical-align:top}
+.prow .track{display:block;margin-top:8px}
+.track.Score .go{stroke:var(--full-t)}
+.run{max-width:720px}
+.run-top{display:flex;align-items:flex-end;gap:6px 12px;flex-wrap:wrap;min-height:44px;margin:0 2px}
+.count{display:flex;align-items:flex-end;gap:9px;line-height:1.15;font-family:var(--font-head);font-style:italic;font-size:19px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.count .num{height:32px;width:auto;color:var(--action)}
+.run-top .where{font-size:13.5px;line-height:1.3;font-weight:600;color:var(--ink-3);min-width:0;overflow-wrap:anywhere;padding-bottom:1px}
+.run-top .btn.link{margin-left:auto;font-size:14px;align-self:center}
+.run>.track{display:block;width:100%;margin:4px 0 0}
+.stem{font-size:20px;line-height:1.35;margin:16px 2px 16px;max-width:34em;overflow-wrap:anywhere}
+.stem:focus{outline:none}
+.hint{font-size:13.5px;color:var(--ink-3);margin:-8px 2px 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:0;padding:10px 14px 10px 12px;border:0;border-radius:16px;background:var(--sheet-2);color:var(--ink);font:500 16px/1.4 var(--font-ui);text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+li.opt{cursor:default}
+.opt .let{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;line-height:1;background:var(--sheet);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink-2)}
+.opt .tx{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.opt .tag{display:block;font-size:13px;font-weight:600;margin-top:1px}
+.opt[aria-checked="true"]{background:var(--sheet-3);box-shadow:inset 0 0 0 2px var(--action)}
+.opt[aria-checked="true"] .let{background:var(--pill);color:var(--pill-ink);box-shadow:none}
+.opt.right{background:var(--right-bg)} .opt.wrong{background:var(--wrong-bg)}
+.opt.right .let,.opt.wrong .let{background:none;box-shadow:none}
+.opt.right .let,.opt.right .tag{color:var(--right)} .opt.wrong .let,.opt.wrong .tag{color:var(--wrong)}
+.sign{width:32px;height:32px}
+.sign .ln{stroke-width:3.4}
+.vsa{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.vsa input{flex:1 1 220px;min-width:0;min-height:52px;font:500 17px/1.2 var(--font-ui);padding:8px 16px;border:1.5px solid var(--field-line);border-radius:14px;background:var(--sheet);color:var(--ink);-webkit-appearance:none;appearance:none}
+.pic{position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1.5px var(--hair);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pic[data-live]{cursor:crosshair}
+.pic:focus-visible{outline-offset:4px;border-radius:14px}
+.pic img{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;color:#095EBD;pointer-events:none}
+.pin svg{width:44px;height:44px}
+.pin .under{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.pin .ln{stroke-width:2.6}
+.pin.right{color:#1B7F4B} .pin.wrong{color:#D13448}
+.spot{position:absolute;border:3px solid #1B7F4B;border-radius:10px 14px 9px 13px/12px 9px 14px 10px;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff;pointer-events:none}
+.verdict{margin-top:14px;padding:16px 16px 18px;border-radius:16px}
+.verdict.right{background:var(--right-bg)} .verdict.wrong{background:var(--wrong-bg)}
+.verdict .word{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-size:22px;line-height:1.2;font-weight:600}
+.verdict.right .word{color:var(--right)} .verdict.wrong .word{color:var(--wrong)}
+.verdict .exp{font-family:var(--font-head);font-size:16px;line-height:1.55;color:var(--ink);margin-top:8px;max-width:62ch}
+.verdict .acc{font-size:15px;line-height:1.45;color:var(--ink);margin-top:8px}
+.verdict .acc b{font-weight:600}
+.verdict .cite{font-size:13.5px;line-height:1.45;color:var(--ink-2);margin-top:8px;overflow-wrap:anywhere}
+.verdict .cite+.cite{margin-top:2px}
+.run-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.sumtop{display:flex;align-items:flex-end;gap:14px;margin:8px 2px 18px}
+.sumtop .num{height:84px;width:auto;color:var(--action)}
+.sumtop .lab{font-family:var(--font-head);font-style:italic;font-size:24px;line-height:1.1;font-weight:500;padding-bottom:6px}
+.sumtop .lab small{display:block;font:500 13.5px/1.4 var(--font-ui);font-style:normal;color:var(--ink-3);margin-top:4px}
+.run .notice{margin:12px 0 0}
+.run .sumh{font-size:19px;margin:0 2px 8px}
+
 /* ---------- motion: only when html.motion (set by the script when Reduce Motion is off) ---------- */
 @keyframes write{from{stroke-dashoffset:1.05}to{stroke-dashoffset:0}}
 @keyframes rise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
@@ -291,6 +364,13 @@ form.log .btn{margin-left:4px}
 .motion .day.today .mark .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.8s var(--ease-out) 1.5s infinite}
 .motion details.topic .chev{transition:transform .2s var(--ease-out)}
 .motion details.opening .tbody{animation:rise .32s var(--ease-out) both}
+.motion .run.fresh{animation:rise .38s var(--ease-out) both}
+.motion .run.fresh .count .num .ln,.motion .run.fresh>.track .go,.motion .run.fresh .sumtop .num .ln,.motion .run.fresh .prow .track .go{stroke-dasharray:1 1.1;animation:write var(--d,.7s) var(--ease-out) var(--dl,0s) both}
+.motion .verdict.just{animation:rise .36s var(--ease-out) both}
+.motion .just .sign .ln,.motion .opts.just .sign .ln,.motion .pin.just .mk2{stroke-dasharray:1 1.1;animation:write .42s var(--ease-out) .06s both}
+.motion .pin.drop,.motion .spot.just{animation:pop .3s var(--spring) both}
+.motion .opt{transition:transform .1s var(--ease-out)}
+.motion button.opt:active{transform:scale(.985)}
 .motion .btn,.motion .tick svg,.motion nav.tabs a{transition:transform .1s var(--ease-out)}
 .motion .btn:active,.motion nav.tabs a:active{transform:scale(.96)}
 .motion .tick:active svg{transform:scale(.88)}
@@ -346,9 +426,20 @@ form.log .btn{margin-left:4px}
   .panel{padding:22px 24px 24px}
   .unplaced{margin-left:44px}
   .foot{margin-top:24px}
+  nav.tabs.five{gap:4px;padding:8px 0}
+  nav.tabs.five a{padding:0 20px}
+  .prow,.verdict,.opt{border-radius:20px}
+  .prow{padding:14px 18px 16px 20px}
+  .prow .nm strong{font-size:19px}
+  .window.mixed{padding:26px 28px 0}
+  .window.mixed .btn.cream{display:inline-flex;min-width:260px}
+  .stem{font-size:24px;margin-top:20px}
+  .verdict{padding:20px 22px 22px}
+  .sumtop .num{height:112px}
+  .sumtop .lab{font-size:30px;padding-bottom:10px}
 }
 @media print{
-  .hero .clouds,nav.tabs,form.log,.tick,.btn,.acts{display:none!important}
+  .hero .clouds,nav.tabs,form.log,.tick,.btn,.acts,.plink{display:none!important}
   body,.ground{background:none}
   .sheet{box-shadow:none;margin-top:0}
   .block,.lo,details.topic{break-inside:avoid}
@@ -367,6 +458,7 @@ form.log .btn{margin-left:4px}
 <footer class="foot" id="foot"></footer>
 </div>
 <div id="say" class="vh" aria-live="polite"></div>
+<div id="verdict-say" class="vh" role="status" aria-live="polite"></div>
 <script type="application/json" id="exam-data">/*__DATA__*/</script>
 <script id="exam-map-core">
 (function(g){
@@ -504,15 +596,56 @@ var root=document.documentElement, app=document.getElementById("app");
 /* ---------- state ---------- */
 var KEY="exam-map:"+DATA.exam.name+":"+DATA.exam.date;
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
-var S=Object.assign({practice:{},ticks:[]},load());
+var S=Object.assign({practice:{},ticks:[],answers:{}},load());
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var params=new URLSearchParams(location.search);
 function localToday(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 var TODAY=params.get("today")||localToday();
 
+/* ---------- practice questions: the bank, what counts as right, how answers feed the plan ---------- */
+var TOPIC_IDS={}; DATA.topics.forEach(function(t){TOPIC_IDS[t.id]=1});
+var IMG=DATA.images||{};
+var QS=(DATA.questions||[]).filter(function(q){
+  if(!q||!q.id||!TOPIC_IDS[q.topic]) return false;
+  if(q.type==="sba") return Array.isArray(q.options)&&q.options.length>1&&q.answer>=0&&q.answer<q.options.length;
+  if(q.type==="vsa") return Array.isArray(q.answers)&&q.answers.length>0;
+  return q.type==="picture"&&!!IMG[q.image]&&!!q.hotspot;
+});
+var HASQ=QS.length>0, QBY={}; QS.forEach(function(q){QBY[q.id]=q});
+if(!S.answers||typeof S.answers!=="object"||Array.isArray(S.answers)) S.answers={};
+function lastOf(id){var a=S.answers[id];return a&&a.length?a[a.length-1]:null}
+function topicQs(id){return QS.filter(function(q){return q.topic===id})}
+function tallyOf(id){var qs=topicQs(id),n=0,ok=0;qs.forEach(function(q){var l=lastOf(q.id);if(l){n++;if(l.correct)ok++}});return {n:qs.length,answered:n,right:ok}}
+function norm(s){
+  s=String(s==null?"":s).toLowerCase().replace(/[-‐-―\/_]/g," ").replace(/[^\p{L}\p{N}%.\s]/gu,"").replace(/\.(?!\d)/g,"")
+    .replace(/(\d)(\p{L})/gu,"$1 $2").replace(/ae|oe/g,"e").replace(/is(e|ation|ing)/g,"iz$1").replace(/yse/g,"yze").replace(/our/g,"or").replace(/([tb])re(?![a-z])/g,"$1er")
+    .replace(/\s+/g," ").trim();
+  return s.replace(/^(the|an|a) (?=\S)/,"");
+}
+function oneOff(a,b){
+  if(a===b) return true;
+  var la=a.length, lb=b.length, i=0; if(Math.abs(la-lb)>1) return false;
+  while(i<la&&i<lb&&a[i]===b[i]) i++;
+  /* a vowel swapped for another vowel is a different word in medicine (ilium and ileum, perineal and peroneal), not a typo */
+  if(la===lb&&a.slice(i+1)===b.slice(i+1)&&/[aeiouy]/.test(a[i])&&/[aeiouy]/.test(b[i])) return false;
+  if(la===lb) return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+  return la>lb?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1);
+}
+function matchVsa(typed,answers){
+  var v=norm(typed), i, a; if(!v) return null;
+  for(i=0;i<answers.length;i++) if(norm(answers[i])===v) return {answer:answers[i],near:false};
+  for(i=0;i<answers.length;i++){a=norm(answers[i]);
+    if(v===a+"s"||a===v+"s") return {answer:answers[i],near:true}; /* singular or plural */
+    if(a.replace(/[^a-z]/g,"").length>=7&&a.replace(/\D/g,"")===v.replace(/\D/g,"")&&oneOff(a,v)) return {answer:answers[i],near:true}}
+  return null;
+}
+window.ExamMapQuiz={norm:norm,match:matchVsa};
+
 function topicsWithPractice(){
   return DATA.topics.map(function(t){
-    return Object.assign({},t,{practice:(t.practice||[]).concat(S.practice[t.id]||[])});
+    var list=(t.practice||[]).concat(S.practice[t.id]||[]), a=HASQ?tallyOf(t.id):null;
+    if(a&&a.answered>=3) list.push({correct:a.right,total:a.answered,date:TODAY});
+    return Object.assign({},t,{practice:list});
   });
 }
 function doneMinutes(){var d={};S.ticks.forEach(function(k){if(k.topic)d[k.topic]=(d[k.topic]||0)+k.minutes});return d}
@@ -659,15 +792,165 @@ function renderHero(){
   document.getElementById("foot").innerHTML='<svg viewBox="0 0 400 46" aria-hidden="true" focusable="false"><use href="#ridge"/></svg><span>Exam map, built '+esc(nice(DATA.built))+'.</span>';
 }
 
+/* ---------- which view ---------- */
+var VIEW=params.get("view")||"plan"; if(["plan","topics","gaps","notes"].concat(HASQ?["practice"]:[]).indexOf(VIEW)<0) VIEW="plan";
+/* ---------- practice: building a set, the question, the verdict, the summary ---------- */
+var RUN=null, FRESH="", SET_TOPIC=15, SET_MIXED=20;
+var TICKP="M7.5 16.5C9.8 19 11.6 21.4 13.4 24.4 16.6 17.4 21 11.6 26.5 6.8", CROSSP="M9 9C13.4 13.6 18 18.2 23 23.4M23.4 8.6C18.6 13.2 13.6 18.4 8.6 23";
+function sign(ok){return '<svg class="sign" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="ln" pathLength="1" d="'+(ok?TICKP:CROSSP)+'"/></svg>'}
+function pinSvg(state){
+  var ring="M22 6.5C31 6 38 13 37.6 22 37.2 31 30.6 37.8 21.6 37.5 12.8 37.2 6.2 30.6 6.5 21.8 6.8 13.2 13.2 7 22 6.5Z";
+  var mark=state===null?"M22 17.5C22.2 20.5 21.8 23.5 22 26.5M17.5 22C20.5 21.8 23.5 22.2 26.5 22":state?"M15 22.5C17 24.6 18.6 26.6 20 29 22.6 23.4 26 18.8 30.5 15":"M16 16C19.6 19.8 23.8 23.6 28 28M28.2 15.8C24.2 19.6 20 23.8 15.8 28";
+  return '<svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path class="under" d="'+ring+'"/><path class="under" d="'+mark+'"/><path class="ln" d="'+ring+'"/><path class="ln mk2" pathLength="1" d="'+mark+'"/></svg>';
+}
+function rankQs(qs){
+  return qs.map(function(q,i){var l=lastOf(q.id);return [l?(l.correct?2:0):1,i,q]}).sort(function(a,b){return (a[0]-b[0])||(a[1]-b[1])}).map(function(x){return x[2]});
+}
+function buildSet(scope,tiered){
+  if(scope!=="*") return rankQs(topicQs(scope)).slice(0,SET_TOPIC).map(function(q){return q.id});
+  function pc(t){var p=practicePct(t);return p===null?75:p}
+  var order=tiered.filter(function(t){return topicQs(t.id).length}).sort(function(a,b){return (a.tier-b.tier)||(pc(a)-pc(b))});
+  var queues=order.map(function(t){return rankQs(topicQs(t.id))}), out=[], more=true;
+  while(more&&out.length<SET_MIXED){more=false;
+    order.forEach(function(t,i){var take=4-t.tier+(pc(t)<70?1:0);
+      while(take-->0&&queues[i].length&&out.length<SET_MIXED){out.push(queues[i].shift().id);more=true}})}
+  return out;
+}
+function curQ(){return RUN&&!RUN.done?QBY[RUN.ids[RUN.i]]:null}
+function tiersNow(){var m={};tierTopics(topicsWithPractice()).forEach(function(t){m[t.id]=t.tier});return m}
+function toTop(){try{var pr=app.querySelector(".primary"), top=pr.getBoundingClientRect().top; if(top<0) window.scrollBy(0,top)}catch(e){}}
+function focusOn(el){if(el) try{el.focus({preventScroll:true})}catch(e){}}
+function focusRun(){
+  if(!RUN) return;
+  if(RUN.res){var v=app.querySelector(".verdict"); if(v) try{v.scrollIntoView({block:"nearest",behavior:root.classList.contains("motion")?"smooth":"auto"})}catch(e){}
+    focusOn(app.querySelector("#q-next")); return}
+  var q=curQ(), fine=window.matchMedia&&window.matchMedia("(pointer:fine)").matches;
+  focusOn(q&&q.type==="vsa"&&fine?app.querySelector(".vsa input"):app.querySelector("#q-stem"));
+}
+function startRun(scope,ids){
+  ids=ids||buildSet(scope,tierTopics(topicsWithPractice())); if(!ids.length) return;
+  RUN={scope:scope,ids:ids,i:0,sel:null,pt:null,typed:"",res:null,out:{},before:tiersNow(),done:false};
+  FRESH="q"; setView("practice"); render(); toTop(); focusRun(); verdictSay("");
+}
+function verdictSay(t){var s=document.getElementById("verdict-say"); if(s) s.textContent=t}
+function pick(i,viaKey){
+  var q=curQ(); if(!q||q.type!=="sba"||RUN.res) return; RUN.sel=i;
+  [].forEach.call(app.querySelectorAll("button.opt"),function(b,k){b.setAttribute("aria-checked",k===i?"true":"false");b.tabIndex=k===i?0:-1; if(k===i&&viaKey) focusOn(b)});
+  var c=app.querySelector("#q-check"); if(c) c.disabled=false;
+}
+function placePin(x,y){
+  var q=curQ(), pic=app.querySelector(".pic[data-live]"); if(!q||!pic||RUN.res) return;
+  x=Math.max(0,Math.min(100,x)); y=Math.max(0,Math.min(100,y)); var first=!RUN.pt; RUN.pt={x:x,y:y};
+  var pin=pic.querySelector(".pin"); if(!pin){pin=document.createElement("span");pin.className="pin";pin.innerHTML=pinSvg(null);pic.appendChild(pin)}
+  pin.style.left=r1(x)+"%"; pin.style.top=r1(y)+"%";
+  if(first){pin.classList.add("drop")}
+  var c=app.querySelector("#q-check"); if(c) c.disabled=false;
+}
+function checkNow(){
+  var q=curQ(); if(!q||RUN.res) return;
+  var ok=false, near=null;
+  if(q.type==="sba"){if(RUN.sel==null) return; ok=RUN.sel===q.answer}
+  else if(q.type==="vsa"){
+    var inp=app.querySelector(".vsa input"); if(inp) RUN.typed=inp.value;
+    if(!norm(RUN.typed)){if(inp){inp.setCustomValidity("Type an answer first");inp.reportValidity();inp.setCustomValidity("")}return}
+    var m=matchVsa(RUN.typed,q.answers); ok=!!m; if(m&&m.near) near=m.answer}
+  else{if(!RUN.pt) return; var b=q.hotspot, pad=2;
+    ok=RUN.pt.x>=b.x-pad&&RUN.pt.x<=b.x+b.w+pad&&RUN.pt.y>=b.y-pad&&RUN.pt.y<=b.y+b.h+pad}
+  var hist=S.answers[q.id]=(S.answers[q.id]||[]).slice(-19); hist.push({correct:ok,date:TODAY}); save();
+  RUN.res={ok:ok,near:near}; RUN.out[q.id]=ok; FRESH="v"; render(); focusRun();
+  verdictSay(ok?"Correct.":"Not quite."+(q.type==="sba"?" The answer is "+LETTERS[q.answer]+", "+q.options[q.answer]+".":q.type==="vsa"?" Accepted: "+q.answers.join(", ")+".":" The outline shows the right place."));
+}
+function nextQ(skip){
+  if(!RUN||RUN.done) return; var q=curQ(); if(skip&&q&&!RUN.res) RUN.out[q.id]="skip";
+  RUN.i++; RUN.sel=null; RUN.pt=null; RUN.typed=""; RUN.res=null; if(RUN.i>=RUN.ids.length) RUN.done=true;
+  FRESH="q"; render(); toTop(); verdictSay("");
+  if(RUN.done) focusOn(app.querySelector("#sum-h")); else focusRun();
+}
+function endRun(){
+  if(!RUN) return; var any=Object.keys(RUN.out).some(function(k){return RUN.out[k]!=="skip"});
+  if(any){RUN.done=true;RUN.res=null;FRESH="q";render();toTop();focusOn(app.querySelector("#sum-h"))}
+  else{RUN=null;render("view");toTop()}
+  verdictSay("");
+}
+var LETTERS="ABCDEFGHI";
+function citesHtml(q){return (q.cites||[]).map(function(c){return '<p class="cite">From your slides: '+esc(c.deck)+(c.slide!=null?', slide '+esc(c.slide):'')+'</p>'}).join("")}
+function runHtml(byId){
+  var h='', n=RUN.ids.length, fresh=FRESH==="q"?' fresh':'', just=FRESH==="v"?' just':'';
+  if(RUN.done){
+    var ids=RUN.ids.filter(function(id){return RUN.out[id]===true||RUN.out[id]===false}), right=ids.filter(function(id){return RUN.out[id]}).length;
+    var skipped=RUN.ids.filter(function(id){return RUN.out[id]==="skip"}).length, missed=RUN.ids.filter(function(id){return RUN.out[id]===false||RUN.out[id]==="skip"});
+    var per={}, order=[]; ids.forEach(function(id){var t=QBY[id].topic; if(!per[t]){per[t]={n:0,ok:0};order.push(t)} per[t].n++; if(RUN.out[id]) per[t].ok++});
+    var now=tiersNow(), moved=DATA.topics.filter(function(t){return RUN.before[t.id]!==now[t.id]});
+    h+='<div class="run'+fresh+'"><h2 id="sum-h" class="vh" tabindex="-1">Practice finished</h2>'
+      +'<div class="sumtop" role="img" aria-label="'+right+' of '+ids.length+' right">'+num(right,"big",84,.1)+'<span class="lab" aria-hidden="true">of '+ids.length+' right'
+      +(skipped?'<small>'+plural(skipped,"question")+' skipped</small>':'')+'</span></div>';
+    h+='<h3 class="sumh">By topic</h3><div class="plist">'+order.map(function(t,i){var p=per[t], tp=byId[t];
+      return '<div class="prow"><span class="nm"><strong>'+esc(tp.name)+'</strong><span class="sub">'+tierChip(tp.tier)+'<span>'+p.ok+' of '+p.n+' right</span></span>'
+        +track("Score",100*p.ok/p.n,.2+i*.08)+'</span></div>'}).join("")+'</div>';
+    if(moved.length) h+='<div class="notice changed">'+SWAP+'<span>'+moved.map(function(t){return esc(t.name)+' moved to tier '+now[t.id]}).join(". ")+'. The plan already reflects this.</span></div>';
+    else{var thin=order.some(function(t){return tallyOf(t).answered<3});
+      h+='<p class="quiet small" style="margin:12px 2px 0">'+(thin?'The plan stays as it was. A topic starts to shape the plan once you have answered 3 of its questions.':'The plan stays as it was. Your tiers did not change.')+'</p>'}
+    h+='<div class="run-acts"><button class="btn" type="button" data-sum="plan">Back to the plan</button>'
+      +(missed.length?'<button class="btn soft" type="button" data-sum="missed">Try the ones you missed</button>':'')
+      +'<button class="btn link" type="button" data-sum="list">All practice</button></div></div>';
+    return h;
+  }
+  var q=curQ(), res=RUN.res, tp=byId[q.topic], kind={sba:"single best answer",vsa:"short answer",picture:"picture question"}[q.type];
+  h+='<div class="run'+fresh+'"><div class="run-top"><span class="count"><span class="vh">Question '+(RUN.i+1)+' of '+n+'</span>'+num(RUN.i+1,"",32,.05)+'<span aria-hidden="true">of '+n+'</span></span>'
+    +'<span class="where">'+esc(tp?tp.name:"")+'</span><button class="btn link" type="button" id="q-end">End practice</button></div>'
+    +track("Score",100*(RUN.i+(res?1:0))/n,0)
+    +'<h2 class="stem" id="q-stem" tabindex="-1"><span class="vh">Question '+(RUN.i+1)+' of '+n+', '+kind+'. </span>'+esc(q.stem)+'</h2>';
+  if(q.type==="sba"){
+    if(!res) h+='<div class="opts" role="radiogroup" aria-labelledby="q-stem">'+q.options.map(function(o,i){
+        return '<button class="opt" type="button" role="radio" aria-checked="'+(RUN.sel===i)+'" tabindex="'+((RUN.sel==null?i===0:RUN.sel===i)?0:-1)+'" data-opt="'+i+'"><span class="let" aria-hidden="true">'+LETTERS[i]+'</span><span class="tx"><span class="vh">'+LETTERS[i]+'. </span>'+esc(o)+'</span></button>'}).join("")+'</div>';
+    else h+='<ul class="opts'+just+'">'+q.options.map(function(o,i){
+        var isR=i===q.answer, isW=i===RUN.sel&&!isR;
+        return '<li class="opt'+(isR?' right':isW?' wrong':'')+'"><span class="let" aria-hidden="true">'+(isR?sign(true):isW?sign(false):LETTERS[i])+'</span><span class="tx"><span class="vh">'+LETTERS[i]+'. </span>'+esc(o)
+          +(isR?'<span class="tag">'+(i===RUN.sel?'Your answer, and the right one':'Right answer')+'</span>':isW?'<span class="tag">Your answer</span>':'')+'</span></li>'}).join("")+'</ul>';
+  }else if(q.type==="vsa"){
+    if(!res) h+='<form class="vsa" novalidate><input type="text" name="a" aria-labelledby="q-stem" placeholder="Type a short answer" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done" value="'+esc(RUN.typed)+'"><button class="btn" type="submit" id="q-check">Check answer</button></form>';
+    else h+='<ul class="opts'+just+'"><li class="opt '+(res.ok?'right':'wrong')+'"><span class="let" aria-hidden="true">'+sign(res.ok)+'</span><span class="tx">'+esc(RUN.typed)+'<span class="tag">Your answer</span></span></li></ul>';
+  }else{
+    var b=q.hotspot, pt=RUN.pt;
+    h+='<p class="hint" id="q-hint">'+(res?'The outline shows the right place.':'Tap the place on the picture. With a keyboard, focus the picture and use the arrow keys to move the marker.')+'</p>'
+      +'<div class="pic"'+(res?'':' data-live tabindex="0" role="application" aria-label="Picture. Arrow keys move the marker, Shift for small steps, Enter checks." aria-describedby="q-hint"')+'><img src="'+esc(IMG[q.image])+'" alt="Picture for this question" draggable="false">'
+      +(res?'<span class="spot'+just+'" style="left:calc('+r1(b.x)+'% - 5px);top:calc('+r1(b.y)+'% - 5px);width:calc('+r1(b.w)+'% + 10px);height:calc('+r1(b.h)+'% + 10px)"></span>':'')
+      +(pt?'<span class="pin'+(res?(res.ok?' right':' wrong')+just:'')+'" style="left:'+r1(pt.x)+'%;top:'+r1(pt.y)+'%">'+pinSvg(res?res.ok:null)+'</span>':'')+'</div>';
+  }
+  if(res){
+    h+='<div class="verdict '+(res.ok?'right':'wrong')+just+'"><p class="word">'+sign(res.ok)+'<span>'+(res.ok?'Correct':'Not quite')+'</span></p>'
+      +(q.type==="vsa"&&!res.ok?'<p class="acc"><b>Accepted:</b> '+q.answers.map(esc).join(", ")+'</p>':'')
+      +(res.near?'<p class="acc"><b>Spelling on your slides:</b> '+esc(res.near)+'</p>':'')
+      +(q.explanation?'<p class="exp">'+esc(q.explanation)+'</p>':'')+citesHtml(q)+'</div>'
+      +'<div class="run-acts"><button class="btn" type="button" id="q-next">'+(RUN.i+1<n?'Next question':'See how you did')+'</button></div>';
+  }else if(q.type!=="vsa"){
+    h+='<div class="run-acts"><button class="btn" type="button" id="q-check"'+((q.type==="sba"?RUN.sel==null:!RUN.pt)?' disabled':'')+'>Check answer</button>'
+      +(q.type==="picture"?'<button class="btn link" type="button" id="q-skip">Skip this one</button>':'')+'</div>';
+  }
+  return h+'</div>';
+}
+function practiceHtml(P,byId,rise){
+  if(RUN) return runHtml(byId);
+  var h='', withQ=P.topics.filter(function(t){return topicQs(t.id).length}), total=Math.min(QS.length,SET_MIXED);
+  h+='<div class="window mixed rise"'+rise()+'><h2>Mixed practice</h2><p>'+plural(total,"question")+(QS.length>total?' from '+QS.length:'')+' across '+plural(withQ.length,"topic")+', written from your own slides. Tier 1 and weaker topics come first, and your answers feed the plan.</p>'
+    +'<a class="btn cream" href="?view=practice" data-practise="*">Start mixed practice</a>'
+    +'<svg viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#ridge"/></svg></div>';
+  h+='<div class="intro rise"'+rise()+'><h2>By topic</h2></div><div class="plist">';
+  withQ.forEach(function(t,i){var a=tallyOf(t.id);
+    h+='<div class="prow rise"'+rise()+'><span class="nm"><strong>'+esc(t.name)+'</strong><span class="sub">'+tierChip(t.tier)+'<span>'+plural(a.n,"question")+', '+a.right+' right</span></span>'
+      +(a.answered?track("Score",100*a.right/a.n,.15+Math.min(i,6)*.06):'')+'</span>'
+      +'<a class="btn" href="?view=practice" data-practise="'+esc(t.id)+'" aria-label="Practise '+esc(t.name)+', '+plural(a.n,"question")+'">Practise</a></div>'});
+  return h+'</div>';
+}
+
 /* ---------- render ---------- */
-var VIEW=params.get("view")||"plan"; if(["plan","topics","gaps","notes"].indexOf(VIEW)<0) VIEW="plan";
 var JUST=-1, lastMoved="", enterTimer=0;
 function render(enter){
   var topics=topicsWithPractice(), done=doneMinutes();
   var base=tierTopics(DATA.topics), baseTier={}; base.forEach(function(t){baseTier[t.id]=t.tier});
   var P=schedule(topics,DATA.exam,TODAY,done,usedToday());
   var byId={}; P.topics.forEach(function(t){byId[t.id]=t});
-  var e=DATA.exam, h='', ri=0;
+  var e=DATA.exam, h='', ri=0, nq=0;
   function rise(){return ' style="--dl:'+(Math.min(ri++,5)*40)+'ms"'}
 
   var moved=P.topics.filter(function(t){return baseTier[t.id]!==t.tier});
@@ -678,7 +961,7 @@ function render(enter){
       return '<li>'+num(i+1,"",34,.2+i*.15)+'<span><strong>'+esc(x.b.name)+'</strong><span class="meta">'+mins(x.b.minutes)+(x.d.date!==TODAY?', '+esc(nice(x.d.date)):', today')+'</span>'
         +(t&&t.refs_text?'<span class="src">'+esc(t.refs_text)+'</span>':'')+'</span></li>'}).join("")+'</ol>'
       +'<a class="btn cream" href="?view=plan" data-next>Go to the next block</a>';}
-  else h+='<p class="empty">Nothing left to plan. Mixed practice questions are the best use of any time you have.</p>';
+  else h+='<p class="empty">Nothing left to plan. Mixed practice questions are the best use of any time you have.</p>'+(HASQ?'<a class="btn cream" href="?view=practice" data-practise="*">Start mixed practice</a>':'');
   h+='<svg class="ridge" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#ridge"/></svg></section>';
   var side=h; h='';
 
@@ -687,11 +970,12 @@ function render(enter){
   gaps.sort(function(a,b){return (a.t.tier-b.t.tier)||(a.o.score-b.o.score)});
 
   var tabs=[["plan","Plan"],["topics","Topics"],["gaps","Gaps"],["notes","Notes"]];
-  h+='<nav class="tabs" aria-label="Sections">'+tabs.map(function(t){return '<a href="?view='+t[0]+'" data-view="'+t[0]+'"'+(VIEW===t[0]?' aria-current="true"':'')+'>'+t[1]
+  if(HASQ) tabs.splice(1,0,["practice","Practice"]);
+  h+='<nav class="tabs'+(HASQ?' five':'')+'" aria-label="Sections">'+tabs.map(function(t){return '<a href="?view='+t[0]+'" data-view="'+t[0]+'"'+(VIEW===t[0]?' aria-current="true"':'')+'>'+t[1]
     +(t[0]==="gaps"&&gaps.length?'<span class="n" aria-label="'+gaps.length+' to fill">'+gaps.length+'</span>':'')+'</a>'}).join("")+'</nav>';
 
   var movedKey=moved.map(function(t){return t.id+t.tier}).join("|");
-  if(moved.length&&(VIEW==="plan"||VIEW==="topics")) h+='<div class="notice'+(movedKey!==lastMoved&&!enter?' just':'')+'">'+SWAP+'<span>Your practice scores changed the order: '+moved.map(function(t){
+  if(moved.length&&(VIEW==="plan"||VIEW==="topics"||(VIEW==="practice"&&!RUN))) h+='<div class="notice'+(movedKey!==lastMoved&&!enter?' just':'')+'">'+SWAP+'<span>Your practice scores changed the order: '+moved.map(function(t){
       return esc(t.name)+' is now tier '+t.tier+' (was '+baseTier[t.id]+')'}).join("; ")+'. The plan below already reflects this.</span></div>';
   lastMoved=movedKey;
 
@@ -718,7 +1002,10 @@ function render(enter){
       h+='<div class="block"><label class="tick" for="'+id+'"><input type="checkbox" id="'+id+'" data-tick="'+esc(JSON.stringify({date:d.date,topic:b.topic,minutes:b.minutes,name:b.name}))+'" aria-label="Mark done: '+esc(b.name)+'">'+TICK+'</label>'
         +'<div class="body"><div class="top"><span class="title">'+esc(b.name)+'</span>'+tierChip(b.tier)+'</div>'
         +'<div class="rowx"><div class="when">'+t12(b.time)+', '+mins(b.minutes)+(b.kind==="review"?', weakest tier 1 recap':'')+'</div>'
-        +(t&&t.refs_text?'<div class="src">Slides: '+esc(t.refs_text)+'</div>':'')+'</div></div></div>';
+        +(t&&t.refs_text?'<div class="src">Slides: '+esc(t.refs_text)+'</div>':'')+'</div>'
+        +(HASQ&&b.kind==="practice"&&!b.topic?'<a class="plink" href="?view=practice" data-practise="*">Start mixed practice</a>'
+          :HASQ&&t&&(nq=Math.min(topicQs(t.id).length,SET_TOPIC))?'<a class="plink" href="?view=practice" data-practise="'+esc(t.id)+'" aria-label="Practise '+plural(nq,"question")+' on '+esc(t.name)+'">Practise '+plural(nq,"question")+'</a>':'')
+        +'</div></div>';
     });
     h+='</div></div>';
   });
@@ -750,7 +1037,10 @@ function render(enter){
           +(o.missing.length&&o.coverage!=="Full"?'<div class="miss"><b>Not on these slides:</b> '+esc(o.missing.slice(0,6).join(", "))+'</div>':'')
           +(o.caution?'<div class="refs">'+esc(o.caution)+'</div>':'')+'</div>';
       });
-      h+='</div><form class="log" data-topic="'+esc(t.id)+'" novalidate><span class="lbl" id="l-'+esc(t.id)+'">Log a practice score</span><input name="c" inputmode="numeric" pattern="[0-9]*" aria-label="Correct" required><span class="of">of</span><input name="n" inputmode="numeric" pattern="[0-9]*" aria-label="Out of" required><button class="btn" type="submit">Log score</button></form>';
+      h+='</div>';
+      if(HASQ&&(nq=topicQs(t.id).length)){var ta=tallyOf(t.id);
+        h+='<p class="tpr"><a class="btn soft" href="?view=practice" data-practise="'+esc(t.id)+'">Practise '+plural(Math.min(nq,SET_TOPIC),"question")+'</a><span class="quiet small">'+(ta.answered?ta.right+' of '+nq+' right so far':'Written from these slides')+'</span></p>'}
+      h+='<form class="log" data-topic="'+esc(t.id)+'" novalidate><span class="lbl" id="l-'+esc(t.id)+'">Log a practice score</span><input name="c" inputmode="numeric" pattern="[0-9]*" aria-label="Correct" required><span class="of">of</span><input name="n" inputmode="numeric" pattern="[0-9]*" aria-label="Out of" required><button class="btn" type="submit">Log score</button></form>';
       var hist=(S.practice[t.id]||[]);
       if(hist.length) h+='<p class="logged">Logged: '+hist.map(function(p,i){return '<span class="one">'+p.correct+' of '+p.total+'<button class="btn link" type="button" data-unlog="'+esc(t.id)+'" data-i="'+i+'" aria-label="Remove score '+p.correct+' of '+p.total+'">Remove</button></span>'}).join("")+'</p>';
       h+='</div></details>';
@@ -758,6 +1048,10 @@ function render(enter){
     h+='</div></div>';
   });
   h+='</section>';
+
+  /* practice */
+  ri=0;
+  if(HASQ) h+='<section data-pane="practice"'+(VIEW==="practice"?'':' class="hidden"')+'>'+practiceHtml(P,byId,rise)+'</section>';
 
   /* gaps */
   ri=0;
@@ -783,14 +1077,15 @@ function render(enter){
   h+='<div class="panel rise"'+rise()+'><h2>How this was built</h2><p>'+esc(DATA.method)+'. '+DATA.units+' slides and pages read from '+DATA.decks+' files'
     +(DATA.derived?'. No learning objectives were given, so they were taken from slide titles, which makes the map weaker':'')+'.</p>'
     +(DATA.warnings.length?'<ul class="warn">'+DATA.warnings.map(function(w){return '<li>'+esc(w)+'</li>'}).join("")+'</ul>':'')
-    +'<p class="quiet small">Built '+esc(nice(DATA.built))+'. Your ticks and scores stay in this browser only.</p>'
+    +'<p class="quiet small">Built '+esc(nice(DATA.built))+'. Your ticks'+(HASQ?', scores and answers':' and scores')+' stay in this browser only.</p>'
     +'<div class="acts"><button class="btn soft" type="button" id="export">Export progress</button><button class="btn soft" type="button" id="import">Import progress</button><button class="btn soft" type="button" id="reset">Reset progress</button></div></div></section>';
 
   var open=[].map.call(app.querySelectorAll("details.topic[open]"),function(x){return x.getAttribute("data-id")});
+  app.setAttribute("data-view",VIEW);
   app.innerHTML='<div class="layout'+(enter?' enter':'')+'"><aside class="side'+(enter==="load"?' rise':'')+'">'+side+'</aside><div class="primary">'+h+'</div></div>';
   [].forEach.call(app.querySelectorAll("details.topic"),function(x){if(open.indexOf(x.getAttribute("data-id"))>=0){x.setAttribute("data-kept","");x.open=true}});
   if(JUST>=0) setTimeout(function(){var j=app.querySelector(".block.just"); if(j) j.classList.remove("just")},900);
-  JUST=-1;
+  JUST=-1; FRESH="";
   clearTimeout(enterTimer);
   if(enter) enterTimer=setTimeout(function(){var l=app.firstChild; if(l) l.classList.remove("enter")},2600);
 }
@@ -799,8 +1094,24 @@ function say(t){var s=document.getElementById("say"); if(s) s.textContent=t}
 /* ---------- events ---------- */
 function setView(v){VIEW=v;try{history.replaceState(null,"","?"+(params.get("today")?"today="+params.get("today")+"&":"")+"view="+VIEW)}catch(e){}}
 document.addEventListener("click",function(ev){
+  var pz=ev.target.closest("[data-practise]");
+  if(pz&&HASQ){ev.preventDefault();startRun(pz.getAttribute("data-practise"));return}
+  if(RUN&&VIEW==="practice"){
+    var op=ev.target.closest("button.opt"); if(op){pick(+op.getAttribute("data-opt"));return}
+    var pic=ev.target.closest(".pic[data-live]");
+    if(pic){var bx=pic.getBoundingClientRect(); if(bx.width&&bx.height) placePin(100*(ev.clientX-bx.left)/bx.width,100*(ev.clientY-bx.top)/bx.height); return}
+    var hit=ev.target.closest("#q-check,#q-next,#q-skip,#q-end,[data-sum]");
+    if(hit){
+      if(hit.id==="q-check"){if(hit.type!=="submit") checkNow()}
+      else if(hit.id==="q-next") nextQ();
+      else if(hit.id==="q-skip") nextQ(true);
+      else if(hit.id==="q-end") endRun();
+      else{var w=hit.getAttribute("data-sum"), scope=RUN.scope, again=RUN.ids.filter(function(id){return RUN.out[id]===false||RUN.out[id]==="skip"});
+        RUN=null; if(w==="missed") startRun(scope,again); else{setView(w==="plan"?"plan":"practice");render("view");toTop();focusOn(app.querySelector('a[data-view="'+VIEW+'"]'))}}
+      if(hit.id!=="q-check"||hit.type!=="submit") return}
+  }
   var a=ev.target.closest("a[data-view]");
-  if(a){ev.preventDefault();setView(a.getAttribute("data-view"));render("view");
+  if(a){ev.preventDefault(); if(RUN&&RUN.done) RUN=null; setView(a.getAttribute("data-view"));render("view");
     try{var pr=app.querySelector(".primary"), top=pr.getBoundingClientRect().top; if(top<0) window.scrollBy(0,top)}catch(e){}
     var cur=app.querySelector('a[data-view="'+VIEW+'"]'); if(cur&&ev.detail===0) cur.focus();
     return}
@@ -814,8 +1125,8 @@ document.addEventListener("click",function(ev){
     var f=app.querySelector('form.log[data-topic="'+id+'"] [name="c"]'); if(f) try{f.focus({preventScroll:true})}catch(e){}
     return}
   if(ev.target.id==="export"){var blob=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});var l=document.createElement("a");l.href=URL.createObjectURL(blob);l.download="exam-map-progress.json";l.click();return}
-  if(ev.target.id==="import"){var i=document.createElement("input");i.type="file";i.accept="application/json";i.onchange=function(){var r=new FileReader();r.onload=function(){try{S=Object.assign({practice:{},ticks:[]},JSON.parse(r.result));save();render("view")}catch(e){alert("That file is not an exam map progress file.")}};r.readAsText(i.files[0])};i.click();return}
-  if(ev.target.id==="reset"){if(confirm("Clear your ticks and practice scores for this exam?")){S={practice:{},ticks:[]};save();render("view")}return}
+  if(ev.target.id==="import"){var i=document.createElement("input");i.type="file";i.accept="application/json";i.onchange=function(){var r=new FileReader();r.onload=function(){try{S=Object.assign({practice:{},ticks:[],answers:{}},JSON.parse(r.result));if(!S.answers||typeof S.answers!=="object")S.answers={};RUN=null;save();render("view")}catch(e){alert("That file is not an exam map progress file.")}};r.readAsText(i.files[0])};i.click();return}
+  if(ev.target.id==="reset"){if(confirm(HASQ?"Clear your ticks, practice scores and answers for this exam?":"Clear your ticks and practice scores for this exam?")){S={practice:{},ticks:[],answers:{}};RUN=null;save();render("view")}return}
 });
 document.addEventListener("change",function(ev){
   var el=ev.target; if(!el.hasAttribute) return;
@@ -824,7 +1135,26 @@ document.addEventListener("change",function(ev){
     var un=app.querySelector('[data-untick="'+(S.ticks.length-1)+'"]'); if(un) try{un.focus({preventScroll:true})}catch(e){}}
   else if(el.hasAttribute("data-untick")&&!el.checked){var k=S.ticks.splice(+el.getAttribute("data-untick"),1)[0];save();render();say("Undone"+(k?": "+k.name:"")+".")}
 });
+document.addEventListener("input",function(ev){if(RUN&&ev.target.closest&&ev.target.closest(".vsa")) RUN.typed=ev.target.value});
+document.addEventListener("keydown",function(ev){
+  if(!RUN||RUN.done||VIEW!=="practice"||ev.metaKey||ev.ctrlKey||ev.altKey||!ev.target.closest) return;
+  var q=curQ(), tg=ev.target, k=ev.key, onCtl=!!tg.closest("a,button,summary,input,textarea,select");
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||!q) return;
+  if(RUN.res){if(k==="Enter"&&!onCtl){ev.preventDefault();nextQ()} return}
+  if(q.type==="sba"){
+    var i=-1, n=q.options.length;
+    if(/^[1-9]$/.test(k)) i=+k-1; else if(/^[a-i]$/i.test(k)) i=k.toLowerCase().charCodeAt(0)-97;
+    else if((k==="ArrowDown"||k==="ArrowUp"||k==="ArrowRight"||k==="ArrowLeft")&&tg.closest(".opts")){var d=(k==="ArrowDown"||k==="ArrowRight")?1:-1; i=RUN.sel==null?(d>0?0:n-1):(RUN.sel+d+n)%n}
+    if(i>=0&&i<n){ev.preventDefault();pick(i,true);return}
+    if(k==="Enter"&&RUN.sel!=null&&(!onCtl||tg.closest(".opt"))){ev.preventDefault();checkNow()}
+  }else if(q.type==="picture"&&tg.closest(".pic")){
+    var st=ev.shiftKey?.5:2, p=RUN.pt||{x:50,y:50}, mv={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[k];
+    if(mv){ev.preventDefault();placePin(RUN.pt?p.x+mv[0]:p.x,RUN.pt?p.y+mv[1]:p.y)}
+    else if((k==="Enter"||k===" ")&&RUN.pt){ev.preventDefault();checkNow()}
+  }
+});
 document.addEventListener("submit",function(ev){
+  if(RUN&&ev.target.closest(".vsa")){ev.preventDefault();checkNow();return}
   var f=ev.target.closest("form.log"); if(!f) return; ev.preventDefault();
   var ci=f.querySelector('[name="c"]'), ni=f.querySelector('[name="n"]');
   var c=parseInt(ci.value,10), n=parseInt(ni.value,10);

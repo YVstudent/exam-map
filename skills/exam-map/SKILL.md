@@ -1,6 +1,6 @@
 ---
 name: exam-map
-description: Turn lecture slides, learning objectives and exam details into a ranked revision map. Reads PPTX, PDF, Word and notes files, measures how well the slides cover each learning objective (with slide numbers), weights topics by staff signals and past papers, tiers them, fits them into the days left, and builds an offline revision page with a tickable plan that re-ranks as practice scores are logged. Use for any exam revision plan, or when someone asks what to revise first.
+description: Turn lecture slides, learning objectives and exam details into a ranked revision map with practice questions. Reads PPTX, PDF, Word and notes files, measures how well the slides cover each learning objective (with slide numbers), weights topics by staff signals and past papers, tiers them, fits them into the days left, writes practice questions grounded only in the slides (checked against them), and builds an offline revision page where answers re-rank the plan. Use for any exam revision plan, or when someone asks what to revise first or wants questions from their own slides.
 ---
 
 # Exam map
@@ -110,14 +110,35 @@ Give the student:
 
 Keep wording plain. Explain jargon the first time it appears.
 
+## 7. The question loop
+
+Practice questions close the loop: slides to plan to questions to a plan that re-ranks from your answers. Do this after the map, for every tier 1 topic and every thin objective that still has a slide behind it.
+
+1. **Brief.** Run ingest with `--images IMAGES_DIR` (or `run --images`) so slide figures are kept, then:
+   `python scripts/exam_map.py questions-brief --plan OUT/plan.json --index OUT/index.json -o OUT/question-brief`
+   It writes `question-brief.md` (the writer rules plus each objective's slide text and images) and `.json`, and lists objectives it skipped because no slide grounds them.
+2. **Ask where the slide text may go, before writing.** Writing questions means a model reads the slide text. Ask the student once: write them here (you, Claude), or with a model on their own machine (local mode, below). If their course says lecture material must not be sent to outside services, or they are unsure, suggest local mode.
+3. **Write** (you): follow `references/writer.md` exactly and the brief. Two questions per objective by default; a picture question only when you have opened the listed image and the structure is unambiguous. Save `{"questions": [...]}` to `OUT/questions.json`. Every question cites deck and slide and carries a `support` quote copied from that slide.
+4. **Check with a fresh reader.** Start a separate agent that sees only `references/checker.md`, the cited slides' text (from `index.json`) and the questions, never your reasoning. Store each verdict on its question as `"review": {"by": "...", "ok": true|false, "problems": [...]}`. Apply a fix only when it is the checker's one-field fix; otherwise drop or rewrite the question and check it again.
+5. **Hard checks:**
+   `python scripts/exam_map.py questions-check --questions OUT/questions.json --index OUT/index.json --plan OUT/plan.json --images IMAGES_DIR --require-review -o OUT/questions-checked.json`
+   It rejects any question whose cited slide does not exist, whose support quote is not on the slide, whose keyed answer is not on the slide (so calculated answers are rejected unless the number is on the slide), with bad formats, "all of the above", em dashes, near duplicates or a failed review. Tell the student how many were kept and the main reasons for rejections.
+6. **Build the page with them:** `python scripts/exam_map.py page --plan OUT/plan.json --questions OUT/questions-checked.json -o OUT/revision.html` (or pass `--questions` to `run`). The page gets a Practice tab: single best answer, very short answer (UK and US spellings and small typos accepted, never a swapped vowel such as ilium for ileum) and picture questions, each verdict citing the slide. Once three of a topic's questions are answered, its score feeds the tiers and the plan re-ranks.
+7. **Next time:** the student can export progress from the page. `plan --progress exam-map-progress.json --questions OUT/questions-checked.json` folds their answers and logged scores back into the plan.
+
+### Local mode (slide text stays on the machine)
+`python scripts/exam_map.py questions-local --brief OUT/question-brief.json --model MODEL [--endpoint http://localhost:11434/v1] -o OUT/questions.json`
+Works with any OpenAI-compatible local server: Ollama (default endpoint), llama.cpp `llama-server` (`http://localhost:8080/v1`), LM Studio. The same model writes, then reviews each question with only its slides, then you run `questions-check --require-review` as above. It refuses an endpoint that is not on the machine or the local network unless `--allow-remote` is passed. Small local models write weaker questions; expect more rejections and say so.
+
 ## Rules
 
 - Facts in the map come from the student's slides or a cited source. If a slide disagrees with a current guideline, flag it; do not silently correct it.
 - Never claim to know what is on the exam. Weight comes from evidence, and the map says which evidence.
-- Do not upload or share the student's lecture material anywhere. The scripts run locally; keep it that way.
+- Do not upload or share the student's lecture material anywhere. The scripts run locally; keep it that way. Writing questions sends slide text to whichever model writes them: ask first (step 7.2).
+- Never change a question to make it pass the checks. If the slides do not support it, drop it.
 - When the student reports practice scores or new staff signals, add them to `signals.json` and run again: re-tier, do not start over. The page also re-tiers by itself when they log scores there.
 
-## How the scoring works (for questions)
+## How the scoring works (if the student asks)
 
 Each slide or page is a document. Okapi BM25 ranks slides for each objective; abbreviations are matched both ways and a shared session code between objective and deck gives a small boost. Coverage is then measured inside the best stretch of neighbouring slides in one deck (so words scattered across unrelated lectures do not count):
 - **recall**: share of the objective's content words found there, weighted so rare words count more,

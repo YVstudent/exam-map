@@ -51,6 +51,7 @@ def _shape_texts(shape, out: list[str], counts: dict):
         counts.setdefault("blobs", [])
         try:
             counts["blobs"].append(shape.image.blob)
+            counts.setdefault("exts", []).append(shape.image.ext)
         except Exception:
             pass
     if getattr(shape, "has_table", False) and shape.has_table:
@@ -75,7 +76,30 @@ def _shape_texts(shape, out: list[str], counts: dict):
                 out.append(t)
 
 
-def read_pptx(path: Path, ocr: bool) -> list[dict]:
+MIN_IMAGE_PX = 200  # smaller pictures are icons and logos, not figures worth a picture question
+
+
+def _save_images(blobs: list[bytes], exts: list[str], images_dir: Path, prefix: str) -> list[str]:
+    """Keep a slide's figures as files, so picture questions can use them. Needs Pillow."""
+    try:
+        from PIL import Image
+    except Exception:
+        return []
+    saved = []
+    for k, (blob, ext) in enumerate(zip(blobs, exts), start=1):
+        try:
+            im = Image.open(io.BytesIO(blob))
+            if min(im.size) < MIN_IMAGE_PX:
+                continue
+            name = f"{prefix}-{k}.{'jpg' if ext in ('jpg', 'jpeg') else 'png'}"
+            im.convert("RGB").save(images_dir / name) if name.endswith("jpg") else im.save(images_dir / name)
+            saved.append(name)
+        except Exception:
+            continue
+    return saved
+
+
+def read_pptx(path: Path, ocr: bool, images_dir: Path | None = None, deck_id: str = "d") -> list[dict]:
     from pptx import Presentation
 
     prs = Presentation(str(path))
@@ -115,10 +139,15 @@ def read_pptx(path: Path, ocr: bool) -> list[dict]:
                     flags = ["ocr"]
         if not title:
             title = text.splitlines()[0][:90] if text else ""
-        units.append({
+        unit = {
             "n": i, "label": f"slide {i}", "title": title, "text": text,
             "notes": clean_text(notes), "images": counts["images"], "flags": flags,
-        })
+        }
+        if images_dir is not None and counts.get("blobs"):
+            files = _save_images(counts["blobs"], counts.get("exts", []), images_dir, f"{deck_id}-s{i}")
+            if files:
+                unit["image_files"] = files
+        units.append(unit)
     return units
 
 
@@ -289,8 +318,12 @@ def discover(paths: list[str]) -> list[Path]:
     return out
 
 
-def build_index(paths: list[str], ocr: str = "auto", exclude: list[str] | None = None) -> dict:
+def build_index(paths: list[str], ocr: str = "auto", exclude: list[str] | None = None,
+                images_dir: str | Path | None = None) -> dict:
     use_ocr = _ocr_available() if ocr == "auto" else ocr == "on"
+    if images_dir is not None:
+        images_dir = Path(images_dir)
+        images_dir.mkdir(parents=True, exist_ok=True)
     decks, warnings = [], []
     exclude = [e.lower() for e in (exclude or [])]
     for f in discover(paths):
@@ -299,7 +332,7 @@ def build_index(paths: list[str], ocr: str = "auto", exclude: list[str] | None =
         ext = f.suffix.lower()
         try:
             if ext == ".pptx":
-                units, kind = read_pptx(f, use_ocr), "pptx"
+                units, kind = read_pptx(f, use_ocr, images_dir, f"d{len(decks) + 1}"), "pptx"
             elif ext == ".pdf":
                 units, kind = read_pdf(f, use_ocr), "pdf"
             elif ext == ".docx":
@@ -318,6 +351,7 @@ def build_index(paths: list[str], ocr: str = "auto", exclude: list[str] | None =
         warnings.append("No readable material found.")
     return {
         "version": 1,
+        "images_dir": str(images_dir) if images_dir is not None else None,
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "ocr": use_ocr,
         "decks": decks,

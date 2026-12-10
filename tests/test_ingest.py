@@ -29,6 +29,25 @@ class IngestTests(unittest.TestCase):
         self.assertIn("no_text", units[2]["flags"])
         self.assertEqual(units[2]["images"], 1)
 
+    def test_slide_figures_are_kept_for_picture_questions(self):
+        import io
+        from pptx import Presentation
+        from PIL import Image
+        prs = Presentation()
+        sl = prs.slides.add_slide(prs.slide_layouts[5])
+        sl.shapes.title.text = "An ECG strip"
+        for size in ((600, 300), (40, 40)):  # a figure and an icon
+            buf = io.BytesIO()
+            Image.new("RGB", size, "white").save(buf, "PNG")
+            buf.seek(0)
+            sl.shapes.add_picture(buf, 0, 0)
+        f = self.tmp / "e.pptx"
+        prs.save(f)
+        idx = ingest.build_index([str(f)], ocr="off", images_dir=self.tmp / "img")
+        files = idx["decks"][0]["units"][0]["image_files"]
+        self.assertEqual(files, ["d1-s1-1.png"])
+        self.assertTrue((self.tmp / "img" / files[0]).exists())
+
     def test_pdf_pages_and_blank_page(self):
         f = self.tmp / "m.pdf"
         write_pdf(f, [["Meningitis", "Neisseria meningitidis causes a non-blanching rash"], []])

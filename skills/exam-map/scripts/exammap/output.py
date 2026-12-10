@@ -31,7 +31,11 @@ def font_css() -> str:
 LO_KEYS = ("id", "text", "code", "coverage", "score", "missing", "refs_text", "caution")
 
 
-def page_data(plan: dict, fill: dict | None = None) -> dict:
+Q_KEYS = ("id", "topic", "objective", "type", "stem", "options", "answer", "answers", "image", "hotspot",
+          "explanation", "cites")
+
+
+def page_data(plan: dict, fill: dict | None = None, bank: dict | None = None) -> dict:
     topics = []
     for t in plan["weighed"]:
         topics.append({
@@ -45,11 +49,13 @@ def page_data(plan: dict, fill: dict | None = None) -> dict:
         "exam": plan["exam"], "topics": topics, "ruled_out": plan["ruled_out"], "fill": fill or {},
         "method": meta.get("method", ""), "units": meta.get("units", 0), "decks": meta.get("decks", 0),
         "derived": meta.get("derived", False), "warnings": meta.get("warnings", []), "built": plan["today"],
+        "questions": [{k: q[k] for k in Q_KEYS if k in q} for q in (bank or {}).get("kept", [])],
+        "images": (bank or {}).get("images", {}),
     }
 
 
-def write_page(plan: dict, path: str | Path, fill: dict | None = None) -> None:
-    data = json.dumps(page_data(plan, fill), ensure_ascii=False).replace("</", "<\\/")
+def write_page(plan: dict, path: str | Path, fill: dict | None = None, bank: dict | None = None) -> None:
+    data = json.dumps(page_data(plan, fill, bank), ensure_ascii=False).replace("</", "<\\/")
     html = TEMPLATE.read_text(encoding="utf-8").replace("/*__FONTS__*/", font_css()).replace("/*__DATA__*/", data)
     html = html.replace("<title>Exam map</title>", f"<title>{_esc(plan['exam'].get('name', 'Exam'))} map</title>")
     Path(path).write_text(html, encoding="utf-8")

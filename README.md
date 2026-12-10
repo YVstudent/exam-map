@@ -6,16 +6,21 @@ A Claude plugin that turns your own lecture slides, learning objectives and exam
 - **Measures coverage.** Every learning objective is matched to the slides that teach it, with deck names and slide numbers, and scored Full, Partial, Thin or Missing. Thin is measured, not guessed, and the map lists the exact words your slides never mention.
 - **Ranks by evidence.** Staff signals, past papers, number of objectives and lecture time set the weight. Topics staff ruled out are dropped and listed. If a weight has no evidence behind it, the map says it is a guess.
 - **Plans your time.** Tiers are fitted into the hours you have each day, tier 1 first, with the last day kept for mixed practice and your weakest tier 1 topics. If it does not fit, it says what was cut.
-- **Gives you a live revision page.** One offline HTML file that works on a phone: tick blocks as you go, log practice scores, and the plan re-ranks itself. Nothing leaves your device.
+- **Writes practice questions from your slides, and checks them.** Single best answer, very short answer and picture questions for every tier 1 and thin topic, each citing the deck and slide it comes from. A second, independent reviewer and a set of hard checks reject anything the slides do not state. Can run on a local model so your slides never leave your machine.
+- **Gives you a live revision page.** One offline HTML file that works on a phone: tick blocks as you go, answer the questions, and the plan re-ranks itself from your scores. Nothing leaves your device.
 
-![Revision page on a phone](docs/phone-plan.png)
+<p>
+<img src="docs/phone-plan.png" alt="The plan on a phone" width="260">
+<img src="docs/phone-practice.png" alt="A practice question with its verdict" width="260">
+<img src="docs/phone-picture.png" alt="A picture question on an ECG strip" width="260">
+</p>
 
 ## Install
 
 **Claude Code**
 
 ```
-/plugin marketplace add snipeandsneakyy-hash/exam-map
+/plugin marketplace add YVstudent/exam-map
 /plugin install exam-map@exam-map
 ```
 
@@ -40,7 +45,10 @@ cd examples/cardio-demo
 python make_demo.py
 python ../../skills/exam-map/scripts/exam_map.py run \
   --materials slides --objectives objectives.md --synonyms synonyms.txt \
-  --exam exam.json --signals signals.json --today 2027-01-08 --out out
+  --exam exam.json --signals signals.json --today 2027-01-08 --images out/images --out out
+python ../../skills/exam-map/scripts/exam_map.py questions-check --questions questions/written.json \
+  --index out/index.json --plan out/plan.json --images out/images --require-review -o out/checked.json
+python ../../skills/exam-map/scripts/exam_map.py page --plan out/plan.json --questions out/checked.json -o out/revision.html
 ```
 
 Open `out/revision.html` in a browser and read `out/map.md`.
@@ -58,9 +66,30 @@ See `skills/exam-map/SKILL.md` for the full format.
 
 ### What you get
 
-- `revision.html`: the revision page. Plan, Topics (coverage per objective, with slides and missing words), Gaps, and Notes (what was ruled out, which weights are guesses, how it was built). Export and import your progress as a file.
+- `revision.html`: the revision page. Plan, Practice (when you add questions), Topics (coverage per objective, with slides and missing words), Gaps, and Notes (what was ruled out, which weights are guesses, how it was built). Export and import your progress as a file, and feed it back with `plan --progress`.
 - `map.md`: the same map as a short document: start here, tiers, gaps, day by day, ruled out.
 - `index.json`, `coverage.json`, `plan.json`: the data behind it.
+
+## The question loop
+
+Slides, then a plan, then questions, then a plan that knows what you got wrong.
+
+1. `questions-brief` picks the objectives worth practising (every tier 1 topic, and thin ones that still have a slide) and bundles each with its slides and figures.
+2. A writer turns the brief into questions, following `skills/exam-map/references/writer.md`: the answer must be stated on the cited slide, with an exact supporting quote. In Claude, Claude writes them. With `questions-local`, a model on your machine does.
+3. A separate reviewer that sees only the slides and the question checks each one (`references/checker.md`).
+4. `questions-check` applies hard rules no model can talk round: the cited slide exists, the quote is on it, the keyed answer's words are on it, the format is sound, no "all of the above", no duplicates, the review passed. Everything else is rejected with its reasons.
+5. The kept questions go on the revision page's Practice tab. Once you have answered three in a topic, your score moves it up or down the tiers.
+
+In the example course, 8 of 10 questions were kept: one planted question with an answer that is not on the slides was caught by both the reviewer and the hard checks, and one calculation ("what rate is 4 large squares?") was rejected because the number 75 is not on the slide, which is the rule working as intended.
+
+### Keep your slides on your machine
+
+```
+python skills/exam-map/scripts/exam_map.py questions-local --brief out/question-brief.json \
+  --model gemma3:12b --endpoint http://localhost:11434/v1 -o out/questions.json
+```
+
+Any OpenAI-compatible local server works: Ollama, llama.cpp's `llama-server`, LM Studio. It refuses a server that is not on your machine or local network unless you pass `--allow-remote`.
 
 ## How coverage is measured
 
@@ -90,7 +119,9 @@ Your slides never leave your computer. The scripts read files locally, and the r
 python -m unittest discover -s tests
 ```
 
-The tests build their own small PPTX, PDF and Word files, and check that the revision page's JavaScript planner gives exactly the same plan as the Python one (needs Node).
+The tests build their own small PPTX, PDF and Word files, check the question rules and the local mode against a stub server, and check that the revision page's JavaScript planner gives exactly the same plan as the Python one (needs Node).
+
+Fonts: Piazzolla and Bricolage Grotesque, embedded in the page, both under the SIL Open Font License (`skills/exam-map/scripts/exammap/fonts/`).
 
 ## Licence
 
