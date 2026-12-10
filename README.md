@@ -15,7 +15,7 @@ A Claude plugin that turns your own lecture slides, learning objectives and exam
 **Claude Code**
 
 ```
-/plugin marketplace add OWNER/exam-map
+/plugin marketplace add snipeandsneakyy-hash/exam-map
 /plugin install exam-map@exam-map
 ```
 
