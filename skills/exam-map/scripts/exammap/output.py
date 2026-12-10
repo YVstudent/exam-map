@@ -8,6 +8,26 @@ from pathlib import Path
 from .plan import to_12h
 
 TEMPLATE = Path(__file__).with_name("page_template.html")
+FONTS = Path(__file__).with_name("fonts")
+FONT_FACES = [  # (family, file, style): self-hosted so the page works offline; SIL OFL, licences in fonts/
+    ("Piazzolla", "piazzolla-latin-wght-normal.woff2", "normal"),
+    ("Piazzolla", "piazzolla-latin-wght-italic.woff2", "italic"),
+    ("Bricolage Grotesque", "bricolage-grotesque-latin-wght-normal.woff2", "normal"),
+]
+
+
+def font_css() -> str:
+    import base64
+
+    out = []
+    for family, name, style in FONT_FACES:
+        f = FONTS / name
+        if not f.exists():
+            continue
+        b64 = base64.b64encode(f.read_bytes()).decode("ascii")
+        out.append(f"@font-face{{font-family:'{family}';font-style:{style};font-weight:100 900;font-display:swap;"
+                   f"src:url(data:font/woff2;base64,{b64}) format('woff2')}}")
+    return "\n".join(out)
 LO_KEYS = ("id", "text", "code", "coverage", "score", "missing", "refs_text", "caution")
 
 
@@ -30,7 +50,7 @@ def page_data(plan: dict, fill: dict | None = None) -> dict:
 
 def write_page(plan: dict, path: str | Path, fill: dict | None = None) -> None:
     data = json.dumps(page_data(plan, fill), ensure_ascii=False).replace("</", "<\\/")
-    html = TEMPLATE.read_text(encoding="utf-8").replace("/*__DATA__*/", data)
+    html = TEMPLATE.read_text(encoding="utf-8").replace("/*__FONTS__*/", font_css()).replace("/*__DATA__*/", data)
     html = html.replace("<title>Exam map</title>", f"<title>{_esc(plan['exam'].get('name', 'Exam'))} map</title>")
     Path(path).write_text(html, encoding="utf-8")
 
