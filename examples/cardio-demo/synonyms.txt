@@ -1,0 +1,5 @@
+# One per line: short = long. Both directions are matched.
+hfref = heart failure with reduced ejection fraction
+hfpef = heart failure with preserved ejection fraction
+af = atrial fibrillation
+jvp = jugular venous pressure

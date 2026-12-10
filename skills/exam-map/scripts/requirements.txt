@@ -1,0 +1,4 @@
+python-pptx>=1.0
+pypdfium2>=4.0
+# Optional, for slides that are pictures of text:
+# pytesseract and Pillow, plus the tesseract program

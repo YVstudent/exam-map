@@ -1,0 +1,7 @@
+{
+ "out": [{"match": "lipid", "source": "Module lead email, 4 Jan"}],
+ "emphasis": [{"match": "heart failure", "level": "high", "source": "Revision lecture: know the heart failure drugs"}],
+ "past_papers": [{"match": "ECG", "count": 4, "source": "2025 practice paper"}],
+ "difficulty": [{"match": "ECG", "level": "hard", "source": "student"}],
+ "practice": []
+}

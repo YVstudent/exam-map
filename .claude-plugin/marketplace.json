@@ -1,0 +1,11 @@
+{
+  "name": "exam-map",
+  "owner": {"name": "Yousef Al-Yatama"},
+  "plugins": [
+    {
+      "name": "exam-map",
+      "source": "./",
+      "description": "Ranked revision map from your own slides and learning objectives, with a live revision page."
+    }
+  ]
+}

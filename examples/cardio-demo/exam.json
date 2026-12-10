@@ -1,0 +1,12 @@
+{
+ "name": "Cardiovascular block exam",
+ "date": "2027-01-15",
+ "time": "09:30",
+ "format": "Single best answer",
+ "questions": 60,
+ "minutes": 90,
+ "start": "2027-01-08",
+ "default_day": {"start": "18:00", "hours": 1.5},
+ "days": {"Sat": {"start": "10:00", "hours": 3}, "Sun": {"off": true}},
+ "exam_day_minutes": 0
+}
