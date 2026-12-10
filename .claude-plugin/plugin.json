@@ -1,7 +1,7 @@
 {
   "name": "exam-map",
-  "version": "0.1.0",
-  "description": "Turn lecture slides, learning objectives and exam details into a ranked revision map: what each slide covers, what is thin, what to revise first, and a tickable day-by-day plan that re-ranks as you log practice scores.",
+  "version": "0.2.0",
+  "description": "Turn lecture slides, learning objectives and exam details into a ranked revision map with practice questions written from your own slides and checked against them, on an offline revision page that re-ranks the plan from your answers.",
   "author": {"name": "Yousef Al-Yatama"},
   "license": "MIT",
   "keywords": ["revision", "exam", "medical school", "study plan", "learning objectives", "slides"]
